@@ -1,0 +1,86 @@
+﻿Luma 1.2.0  •  Windows x64  |  Derleme notları
+
+Kullanmak için derleme gerekmez. Hazır sürüm: ..\releases\v1.2.0\
+Luma-v1.2.0-Windows-x64.zip
+
+KAYNAKTAN TEK EXE
+PowerShell’i bu belgenin bulunduğu Kaynak klasöründe açın. Kilit dosyaları
+Release / win-x64 ve .NET SDK 10.0.405 ile sınandı. İlk derlemede NuGet
+bağımlılıkları için internet gerekir.
+https://dotnet.microsoft.com/download/dotnet/10.0
+
+  dotnet publish .\Luma\Luma.csproj -c Release -p:RuntimeIdentifier=win-x64 --self-contained true -p:RestoreLockedMode=true -o .\Yayin
+
+Çıktı: Yayin\Luma.exe. Bu komut .NET’i dahil eder. Ortak .NET hedefi için
+--self-contained false ve -p:EnableCompressionInSingleFile=false kullanın.
+SDK yükseltirseniz bağımlılık değişikliklerini ve packages.lock.json dosyasını
+ayrıca inceleyin. SDK, çalıştırma paketine dahil değildir.
+
+HAZIR YAYIN ZIP’İ VE DOĞRULAMA (isteğe bağlı)
+Proje köküne, yani Kaynak’ın bir üst klasörüne geçin. Python 3.10+ ile:
+
+  python tools/release.py --verify       Yayımlanmış ZIP ve SHA-256 denetimi
+  python tools/release.py                .NET dahil → Yayin/tam
+  python tools/release.py --shared       Ortak .NET → Yayin/ortak
+
+Betik ZIP’e EXE, README.md, BENI OKU.txt, Lisanslar ve SHA256SUMS.txt ekler.
+Yeni konum için --out, var olan çıktıyı değiştirmek için --replace kullanın.
+
+SÜRÜMLER
+.NET SDK 10.0.405 • .NET 10.0.16 • C# • Avalonia 12.2.1
+Magick.NET Q8 x64 15.1.2 • SkiaSharp 3.119.4
+LibVLCSharp 3.10.2 • VideoLAN.LibVLC.Windows 3.0.24 (x64)
+
+PROJE
+MainWindow.cs, Ui.cs, App.axaml   Ana pencere, tema ve araç çubukları
+Catalog.cs, Album.cs             Karma albüm, şerit, favoriler, animasyon, slaytlar
+ImageView.cs                     Resim ve video karelerini çizme, ölçek, dönüşümler
+Decoder.cs, PixelTools.cs        Görüntü okuma, EXIF, palet, önizlemeler, dışa aktarma
+VideoPlayback.cs                 LibVLC, medya bilgileri, çift tampon, sessiz önizleme
+Movies.cs                        Oynatma, zaman, sarma, dosya geçişi ve kaynak yönetimi
+PlaybackBar.cs, MediaRail.cs     Video düğmeleri, ses ve zaman çubukları
+Commands.cs, Panels.cs           Menüler, iletişim kutuları, kısayollar, bilgi paneli
+VideoRuntime.targets             Windows x64 LibVLC çalışma zamanı dosyaları
+Glyphs.cs, Assets, Media         Simgeler, resimler ve sesli örnek video
+
+VİDEO BİLEŞENLERİ
+VideoLAN paketinin otomatik çok mimarili kopyalama hedefleri yerine
+VideoRuntime.targets içinde tanımlanan Windows x64 alt kümesi kullanılır.
+Tek dosya yayını tüm içeriği .NET çalışma dizinine ayıklar. LibVLC DLL’leri
+AppContext.BaseDirectory altındaki libvlc\win-x64 klasöründen dinamik olarak
+yüklenir. Örnek video Media\sunset.mp4 dizininden okunur. Kullanıcı dosyaları
+LibVLC’ye yerel dosya yolu olarak verilir. Bağımsız VLC kurulumu gerekmez.
+DLL değişimi ve bileşen kaynakları: ..\Lisanslar\VideoLAN\NOTICE.txt
+
+FAVORİLER VE AYARLAR
+Settings.cs  Ayarlar katmanı, türler, Windows ve favori komutları
+FavoriteStore.cs  UTF-8 okuma, aynı dizinde atomik değiştirme ve kilit
+Favorites.cs   Filtre, tüm klasörlerden görüntüleme ve albüme dönüş
+Testler/FavoriTestleri.csproj  Geçici dizinde kişisel listeyi etkilemeyen testler
+
+  dotnet run --project .\Testler\FavoriTestleri.csproj -c Release
+
+EXE, Wine 10 ile başlatıldı. Türkçe tam yol, yeniden açılışta kalp durumu,
+iki klasörden görüntüleme, kayıttan çıkarma, örnek video, Ayarlar ve kullanıcı
+kayıtları sınandı. Wine, Windows’un Uygulamalar sayfasını sağlamaz. Fiziksel
+ses aygıtı denenmedi.
+
+VARSAYILAN UYGULAMA ENTEGRASYONU
+DefaultApps.cs her projenin kendi içindedir. QueryAsync() yalnızca geçerli dosya
+eşleşmelerini AssocQueryString ile denetler. “Windows’ta ayarla” düğmesi
+QueryAsync(configure: true) çağrısını yapar. Komut satırındaki EXE yolu ile
+%1 ayrı ayrı tırnaklıdır. Yazma yalnızca mevcut kullanıcı içindir:
+  HKCU\Software\RegisteredApplications   → Luma
+  HKCU\Software\Luma\Capabilities\FileAssociations
+  HKCU\Software\Classes\Luma.File.<uzantı>
+  HKCU\Software\Classes\.<uzantı>\OpenWithProgids
+Windows 11’de uygulama sayfası, Windows 10’da genel Varsayılan uygulamalar
+sayfası istenir. Windows seçim yapar; UserChoice veya uzantıların varsayılan
+değerleri yazılmaz. Yönetici yetkisi gerekmez. Taşımadan sonra işlemi yenileyin.
+
+DOĞRULAMA SINIRLARI
+Windows x64 çıktısının PE mimarisi, uygulama sürümü, simge, manifest ve .NET
+paketi denetlendi. Gerçek Windows bilgisayarında son kullanıcı onayı içeren
+Varsayılan uygulamalar sayfası denenmedi. Windows’ta bir deneme dosyası seçin,
+ayarlardan uygulamayı listeye ekleyin, uzantıyı onaylayın ve dosyayı çift
+tıklayın. Geri almak için Windows’ta önceki programı seçin. Kod imzası yoktur.

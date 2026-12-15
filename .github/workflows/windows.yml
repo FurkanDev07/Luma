@@ -1,0 +1,28 @@
+name: Luma Windows x64
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.405'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Regresyon testleri
+        run: dotnet run --project Kaynak/Testler/FavoriTestleri.csproj -c Release
+      - name: Windows paketini derle ve doğrula
+        run: python tools/release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Luma-Windows-x64
+          path: Yayin/tam/
+          if-no-files-found: error
+          compression-level: 0

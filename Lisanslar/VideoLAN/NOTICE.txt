@@ -1,0 +1,43 @@
+﻿VideoLAN • LibVLC / LibVLCSharp
+
+Luma uses the LibVLC playback engine and the LibVLCSharp bindings. It is
+not the VLC media player. VideoLAN does not sponsor or endorse this app.
+The Windows libraries and modules are redistributed without changes, as
+separate dynamically loaded DLLs. Only a subset of the modules is included.
+
+LibVLCSharp 3.10.2 • Copyright (c) VideoLAN and contributors
+License from the package: LGPL-2.1-or-later. See LibVLCSharp-LICENSE.txt.
+https://www.nuget.org/packages/LibVLCSharp/3.10.2
+https://code.videolan.org/videolan/LibVLCSharp
+Source revision 3082c09ca955131c705fc4767fde03e9c4a14999:
+https://github.com/videolan/libvlcsharp/tree/3082c09ca955131c705fc4767fde03e9c4a14999
+
+VideoLAN.LibVLC.Windows 3.0.24 • Copyright (c) VideoLAN, VLC authors and
+contributors. License from the package: LGPL-2.1-or-later. The component
+and module licenses apply to their respective works. See VLC-LGPL-2.1.txt,
+VLC-GPL-2.txt, VLC-AUTHORS.txt and the notices under Components.
+https://www.nuget.org/packages/VideoLAN.LibVLC.Windows/3.0.24
+https://code.videolan.org/videolan/libvlc-nuget
+https://code.videolan.org/videolan/vlc/-/tree/3.0.24
+VLC 3.0.24 source including build scripts, contrib versions and patches:
+https://download.videolan.org/pub/videolan/vlc/3.0.24/vlc-3.0.24.tar.xz
+SHA-256 e7cab503d1d7d5849b89d2cf0e1ee60d0ef6d012407791b644b9cfc0cc225fdf
+
+LibVLC uses libraries from the FFmpeg project, copyright (c) the FFmpeg
+developers, including libavcodec, libavformat and libswscale. The upstream
+VLC release specifies FFmpeg 8.1.2 in contrib/src/ffmpeg/rules.mak.
+https://ffmpeg.org/ • https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
+Further source information: contrib/src/<component>/rules.mak in the VLC
+source, and https://download.videolan.org/pub/videolan/contrib/ .
+This software is based in part on the work of the Independent JPEG Group.
+
+The application source and project are in Kaynak/Luma. The .NET host
+extracts the bundled files at runtime; LibVLC is not statically linked.
+You can build against your own compatible version of these libraries.
+For a loose-file build, from Kaynak use:
+  dotnet publish Luma/Luma.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o Yayin
+Replace LibVLCSharp.dll and/or the corresponding libraries and modules in
+Yayin/libvlc/win-x64/ with a compatible build of your choice. See also
+Luma/VideoRuntime.targets and Luma/Luma.csproj for the exact inputs.
+Nothing here restricts modification for personal use or reverse engineering
+for debugging changes to the LGPL-covered components.

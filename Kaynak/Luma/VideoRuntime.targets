@@ -1,0 +1,32 @@
+<Project>
+  <!-- Yalnızca Windows x64. LibVLC modülleri DLL olarak ve özgün dizinlerinde
+       kalır; .NET tek dosya yayını bunları uygulama ile birlikte ayıklar. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' Or ('$(RuntimeIdentifier)' == '' And '$(OS)' == 'Windows_NT')">
+    <VlcDir>$(PkgVideoLAN_LibVLC_Windows)/build/x64</VlcDir>
+    <VlcTarget>libvlc/win-x64</VlcTarget>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(VlcDir)' != ''">
+    <_VlcModule Include="$(VlcDir)/libvlc*.dll" Link="$(VlcTarget)/%(Filename)%(Extension)" />
+    <!-- Yerel dosya girişi, kapsayıcılar ve çözücüler. Ağ, kayıt, yayın,
+         dizin tarama, betik ve harici oynatma listesi modüllerini taşıma. -->
+    <_VlcModule Include="$(VlcDir)/plugins/access/libfilesystem_plugin.dll" Link="$(VlcTarget)/plugins/access/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/stream_filter/*.dll" Exclude="$(VlcDir)/plugins/stream_filter/libhds*;$(VlcDir)/plugins/stream_filter/librecord*" Link="$(VlcTarget)/plugins/stream_filter/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/demux/*.dll"
+                Exclude="$(VlcDir)/plugins/demux/libadaptive*;$(VlcDir)/plugins/demux/libdemux*;$(VlcDir)/plugins/demux/libdirectory*;$(VlcDir)/plugins/demux/libplaylist*;$(VlcDir)/plugins/demux/libgme*;$(VlcDir)/plugins/demux/libimage*;$(VlcDir)/plugins/demux/libmod*;$(VlcDir)/plugins/demux/libnsc*"
+                Link="$(VlcTarget)/plugins/demux/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/packetizer/*.dll" Link="$(VlcTarget)/plugins/packetizer/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/codec/*.dll"
+                Exclude="$(VlcDir)/plugins/codec/libx264*;$(VlcDir)/plugins/codec/libqsv*;$(VlcDir)/plugins/codec/libfluidsynth*;$(VlcDir)/plugins/codec/liblibass*;$(VlcDir)/plugins/codec/libzvbi*;$(VlcDir)/plugins/codec/libd3d11va*;$(VlcDir)/plugins/codec/libdxva2*;$(VlcDir)/plugins/codec/libcrystalhd*"
+                Link="$(VlcTarget)/plugins/codec/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/video_chroma/*.dll" Link="$(VlcTarget)/plugins/video_chroma/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/video_filter/*.dll" Exclude="$(VlcDir)/plugins/video_filter/libscene*" Link="$(VlcTarget)/plugins/video_filter/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/video_output/libvmem_plugin.dll" Link="$(VlcTarget)/plugins/video_output/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/audio_filter/*.dll" Link="$(VlcTarget)/plugins/audio_filter/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/audio_mixer/*.dll" Link="$(VlcTarget)/plugins/audio_mixer/%(Filename)%(Extension)" />
+    <_VlcModule Include="$(VlcDir)/plugins/audio_output/*.dll" Exclude="$(VlcDir)/plugins/audio_output/libafile*" Link="$(VlcTarget)/plugins/audio_output/%(Filename)%(Extension)" />
+    <Content Include="@(_VlcModule)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckVideoRuntime" BeforeTargets="PrepareForBuild" Condition="'$(VlcDir)' != ''">
+    <Error Condition="!Exists('$(VlcDir)/libvlc.dll') Or !Exists('$(VlcDir)/plugins/video_output/libvmem_plugin.dll')" Text="Windows x64 LibVLC dosyaları bulunamadı. NuGet paketlerini geri yükleyin." />
+  </Target>
+</Project>

@@ -1,0 +1,131 @@
+﻿Luma 1.2.0  •  Resim ve video görüntüleyici
+Windows 10 / 11, x64
+
+HAZIR UYGULAMA NEREDE?
+Tam projeyi indirdiyseniz releases\v1.2.0 klasöründeki
+Luma-v1.2.0-Windows-x64.zip dosyasını çıkarın.
+Bu metnin yanında Luma.exe varsa doğrudan başlayabilirsiniz.
+
+BAŞLANGIÇ
+1. ZIP dosyasına sağ tıklayın ve “Tümünü ayıkla”yı seçin.
+2. Çıkan klasörde Luma.exe’yi çalıştırın.
+3. “Dosya aç” ile bir resim veya video seçin ya da pencereye sürükleyin.
+
+Hemen denemek için başlangıç ekranında sağ oka basın. Alt şeritteki 00:16
+etiketli “Gün Batımı.mp4” sesli olarak oynar. “Dosya aç” düğmesinin yanındaki
+oktan “Örnek videoyu oynat” seçeneğine de ulaşabilirsiniz.
+
+ÇALIŞTIRMA GEREKSİNİMLERİ
+Yayın ZIP’inin içindeki README.md hangi türün hazırlandığını belirtir.
+• .NET dahil: ayrıca .NET kurmanız gerekmez.
+• Ortak .NET: Microsoft .NET 10 Desktop Runtime x64 gerekir. Windows için
+  “.NET Desktop Runtime → x64” seçin; SDK yalnızca geliştirmek içindir.
+  https://dotnet.microsoft.com/download/dotnet/10.0
+
+Ayrıca VLC veya codec paketi gerekmiyor. İlk çalıştırmada bağımlılıklar kullanıcı
+geçici klasörüne açıldığından birkaç saniye beklemeniz gerekebilir. Uygulama
+yerel dosyaları çevrimdışı oynatır. Bu sürüm dijital olarak imzalanmamıştır.
+
+AYARLAR VE VARSAYILAN UYGULAMA  •  Ctrl+,
+• Sağ üstteki dişli veya … → Ayarlar → Varsayılan uygulama → Windows’ta ayarla.
+• “Dosya türleri” altında 19 resim ve 20 video uzantısı listelenir. Örneğin
+  .jpg, .png veya .mp4 uzantısını bulun ve Luma’yı seçin.
+• Bu düğme uygulamayı yalnızca mevcut kullanıcının listesine ekler. Windows’un
+  seçimi otomatik değiştirilmez. İstediğiniz uzantıları Windows’ta onaylayın.
+• Genel sayfa açılırsa Windows Ayarları → Uygulamalar → Varsayılan uygulamalar
+  bölümünden uygulama adını veya uzantıyı arayın. Windows 10’da dosya türüne göre
+  seçimi kullanın. Dönünce yenile simgesiyle güncel eşleşmeleri kontrol edin.
+• EXE’yi kalıcı bir klasöre çıkarın. Taşırsanız düğmeye yeni konumdan tekrar
+  basın. Başka bir programa dönmek için Windows’ta o programı seçin.
+• .ts hem TypeScript hem video için kullanılabilir. Windows bir uzantıya tek
+  varsayılan uygulama atar. Diğer kullanım için “Birlikte aç”ı seçin.
+
+KALICI FAVORİLER
+• Kalbe tıklayın veya H tuşuna basın. Her ekleme ve çıkarmada bu dosya güncellenir:
+  %LOCALAPPDATA%\Luma\Favoriler.txt
+  İlk favoriyle oluşturulur. Ayarlar → Klasörü göster ile klasörü açabilirsiniz.
+• Liste UTF-8 düz metindir. Kişisel resim ve videoların tam yolları her satırda
+  birer kez yer alır. Yerleşik örnekler için sabit avares:// kimlikleri tutulur.
+  Medya dosyaları kopyalanmaz, taşınmaz veya silinmez.
+• Ctrl+Shift+H, … → Tüm favorileri aç veya Ayarlar → Favorileri aç, tüm
+  klasörlerden ulaşılabilen favorileri bir araya getirir. Ctrl+H önce geçerli
+  albümü filtreler. Albümde işaret yoksa kayıtlı listeyi açar. Bir daha basınca
+  albüme dönersiniz. Yalnızca tek bir kayıtta bile komşu dosyalar eklenmez.
+• Geçici olarak bağlı olmayan sürücülerin kayıtları korunur. Dosyayı taşıdıysanız
+  tüm Luma pencerelerini kapatıp metin dosyasındaki yolu düzeltebilirsiniz.
+  Yedekleme için aynı dosyayı kopyalayın. Kişisel yollar içerdiği için paylaşmayın.
+• Kaydı yazma veya okuma hatasında uygulama uyarır. Oynatma tercihleri yalnızca
+  oturum boyunca saklanır.
+
+VİDEO OYNATMA
+• Tek tıklama veya Boşluk: oynat / duraklat. Çift tıklama: tam ekrana geç / çık.
+• Zaman çubuğunda istediğiniz konuma tıklayın veya tutup sürükleyin.
+• J ve L: 5 saniye geri / ileri. 0–9: videonun %0–%90 konumlarına git.
+  Örneğin 5 tuşu videonun ortasına götürür. K tuşu da oynatıp duraklatır.
+• Fare tekerleği, ↑ / ↓ veya ses çubuğu: ses düzeyi. M: sesi kapat / aç.
+• Hız menüsü: 0,5× ile 2× arası. Yineleme simgesi: aynı videoyu başa sar.
+  Dar pencerelerde yineleme seçeneğine sağ tıklayarak ulaşabilirsiniz.
+• I: süre, çözünürlük, kare hızı, görüntü ve ses bilgileri (varsa).
+• Ctrl+C: görünen video karesini panoya kopyala. Ctrl+S: o kareyi PNG,
+  JPEG veya WebP olarak kaydet. Video dosyasının kendisi değiştirilmez.
+• Tam ekranda araç çubuğu kendiliğinden gizlenir. Fareyi hareket ettirince
+  yeniden görünür. Esc ile pencereye dönülür.
+
+ALBÜM VE GEZİNME
+Bir dosya açtığınızda aynı klasördeki resim ve videolar birlikte gösterilir.
+Birden çok dosyayı seçerseniz albüm seçtiklerinizle sınırlı kalır. Klasör açarken
+alt klasörler taranmaz. Windows Gezgini’nde “Birlikte aç” ile Luma.exe seçilebilir.
+Şeritte oynat simgesi olan küçük resimler videodur. Bir önizleme oluşturulamazsa
+biçim etiketi görünür. Başka bir dosyaya geçince önceki video ve sesi durur.
+Sıralama ve favori seçenekleri sağ üstteki üç nokta menüsündedir.
+
+Ctrl+O        Dosya aç                 Ctrl+Shift+O    Klasör aç
+← / →         Önceki / sonraki dosya   Home / End      İlk / son dosya
+Ctrl+,        Ayarlar                  Ctrl+Shift+H    Tüm favorileri aç
+H             Favori işareti           Ctrl+H          Favorileri filtrele
+I             Dosya bilgileri          T               Alt şeridi göster / gizle
+B             Arka planı değiştir      Ctrl+E          Klasörde göster
+F11 veya F    Tam ekran                Esc             Tam ekrandan çık
+F5            Slayt gösterisi          F1              Kısayollar
+
+Slayt gösterisinde resimler seçtiğiniz süre boyunca, videolar ise bitene kadar
+gösterilir. İsterseniz video oynarken de Boşluk ile duraklatabilirsiniz.
+
+RESİMLER
+Tekerlek veya + / − ile yakınlaştırıp uzaklaştırın. Büyütülen görüntüyü tutup
+sürükleyin. Çift tıklama, pencereye sığdırma (0) ile gerçek boyut (1) arasında
+geçiş yapar. R / Shift+R sağa / sola döndürür, M yatay yansıtır, Ctrl+0 görünümü
+sıfırlar. Bilgi paneli EXIF bilgilerini ve varsa renk paletini gösterir. Bir
+renk örneğine tıklamak HEX kodunu kopyalar.
+
+Ctrl+C görüntüyü kopyalar, Ctrl+S ayrı bir PNG, JPEG veya WebP dosyası kaydeder.
+Görüntünün piksel boyutu ve döndürme / yansıtma işlemleri kullanılır; ekrandaki
+yakınlaştırma oranı ve EXIF bilgileri kopyaya eklenmez. Saydam bölgeler JPEG’de
+beyaz olur. GIF ve hareketli WebP dosyalarında Boşluk oynatmayı duraklatır veya
+sürdürür. Kaydedilen kopya yalnızca geçerli kareyi içerir.
+
+BİÇİMLER VE SINIRLAR
+Video: MP4, M4V, MKV, WebM, MOV, QT, AVI, WMV, ASF, FLV, MPEG, MPG, MPE, TS,
+MTS, M2TS, VOB, OGV, 3GP ve 3G2. Yerel video dosyaları içindir. Yalnızca ses
+içeren dosyalar, bağlantılar, DRM korumalı içerik ve dış altyazı desteklenmez.
+Oynatma ve sarma desteği ses ve video biçimlerine, dosyanın dizin bilgisine
+ve bütünlüğüne bağlıdır. İşlemciyle çözülen yüksek çözünürlüklü
+videolarda akıcılık bilgisayara bağlıdır. Görüntüleme ve kare dışa aktarma
+arabelleği en fazla yaklaşık 4K’dır. Resimler için geçerli 384 MB sınırı
+videolara uygulanmaz.
+
+Resim: JPG, JPEG, JFIF, PNG, WebP, GIF, BMP, TIFF, TGA, ICO, AVIF, JPEG 2000
+ve diğer desteklenen biçimler. Bazı HEIC / HEIF, JPEG XL ve PSD dosyalarında
+okunabilirlik sıkıştırma türüne bağlıdır. Resim başına sınır 384 MB ve 80 MP;
+16 MP’den büyük animasyonlarda ve çok sayfalı belgelerde ilk görüntü gösterilir.
+
+Örnek koleksiyonda dört yapay zekâ görseli, üç dijital çizim / animasyon ve bir
+özgün video bulunur. Videoda yapay zekâ ile oluşturulmuş deniz manzarası üzerine
+hareketli yelkenli, dalgalar ve kuşlar eklenmiş, sesler sayısal olarak üretilmiştir.
+
+KAYNAK PAKETİ
+releases\v1.2.0       Windows ZIP’i ve SHA-256 özeti
+Kaynak\Testler        Geçici klasörde çalışan favori testleri
+Kaynak\Luma.sln       C# projesi
+Kaynak\DERLEME.txt    Derleme adımları ve sürüm bilgileri
+Lisanslar             Üçüncü taraf bildirimleri

@@ -1,0 +1,13 @@
+# Git, hazır çevrimdışı varlıkların ve lisansların baytlarını dönüştürmez.
+* -text
+*.zip binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.gif binary
+*.webp binary
+*.webm binary
+*.ico binary
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
