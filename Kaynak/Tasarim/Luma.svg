@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <defs>
+  <linearGradient id="sky" x1="8%" y1="0%" x2="82%" y2="83%">
+   <stop stop-color="#aee377"/><stop offset=".43" stop-color="#8cd24e"/><stop offset="1" stop-color="#649f35"/>
+  </linearGradient>
+  <linearGradient id="mountain" x1="30%" y1="0%" x2="30%" y2="95%">
+   <stop stop-color="#446a29"/><stop offset="1" stop-color="#283721"/>
+  </linearGradient>
+  <linearGradient id="hillside" x1="32%" y1="0%" x2="70%" y2="80%">
+   <stop stop-color="#f3ffe9"/><stop offset="1" stop-color="#c8fa96"/>
+  </linearGradient>
+  <clipPath id="mask"><rect x="7" y="7" width="242" height="242" rx="61"/></clipPath>
+ </defs>
+ <g clip-path="url(#mask)">
+  <rect width="256" height="256" fill="url(#sky)"/>
+  <circle cx="78" cy="77" r="24" fill="#fdfffb"/>
+  <path d="M0 211L83 131Q99 116 115 133L164 181 220 139 256 154V256H0Z" fill="url(#mountain)"/>
+  <path d="M31 255L172 100Q187 85 203 101L256 154V172Q233 148 215 167L126 255Z" fill="url(#hillside)"/>
+ </g>
+</svg>

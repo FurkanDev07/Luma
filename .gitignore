@@ -1,0 +1,19 @@
+# Derleme ve yerel kullanıcı verileri
+**/bin/
+**/obj/
+**/node_modules/
+**/Yayin/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/__pycache__/
+*.user
+*.suo
+*.pdb
+*.tmp
+*.log
+*.exe
+*.pfx
+*.p12
+.env
+Favoriler.txt
